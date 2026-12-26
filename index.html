@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse 邀请码 JHOCIN · 注册与兑换指南</title>
+<meta name="description" content="复制 Muse 邀请码 JHOCIN，前往官方入口注册。加入后 48 小时内在设置中兑换。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ef;color:#202134;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100svh;padding:22px 14px}
+main{width:min(100%,490px);background:white;box-shadow:0 18px 60px #29204a12;border-radius:25px;overflow:hidden}
+header,section{padding:28px clamp(20px,6vw,36px)}
+header{background:radial-gradient(ellipse at 100% 0,#8065ed,transparent 65%),#242046;color:white;position:relative}
+svg{position:absolute;right:0;top:0;width:39%}
+small{letter-spacing:2px;color:#d9d3ff}
+h1{margin:24px 0 6px;font-size:32px;position:relative}
+p{margin:0}strong{color:#d3ff99}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button,a{cursor:pointer;color:#553bc4;font:inherit;font-weight:600;text-decoration:none;border:0;background:none}
+#code{font:700 clamp(26px,8vw,36px) monospace;letter-spacing:.09em;user-select:all;padding:0}
+#copy{background:#f0edff;border-radius:10px;padding:9px 14px}
+#go{display:block;text-align:center;background:#563bd1;color:white;padding:14px;border-radius:13px;margin-top:19px}
+#go:hover{background:#422ba8}
+#status{font-size:14px;color:#544586;margin-top:9px;text-align:center}
+h2{font-size:18px;margin:23px 0 8px;border-top:1px dashed #d8d5e4;padding-top:20px}
+ol{padding-left:1.45em;margin:0}li{margin-bottom:6px}li::marker,b{color:#5137bc}
+footer{font-size:13px;color:#686878;margin-top:20px}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 180 150" fill="none" stroke="#dedaff" aria-hidden="true">
+<g transform="rotate(-38 90 68)"><ellipse cx="90" cy="68" rx="88" ry="32"/><ellipse cx="90" cy="68" rx="88" ry="45" opacity=".55"/><ellipse cx="90" cy="68" rx="88" ry="58" opacity=".3"/></g>
+<path fill="#dbffac" stroke="none" d="M95 21Q95 65 53 68Q95 71 95 115Q98 71 137 68Q98 65 95 21"/><circle cx="145" cy="66" r="5" fill="white"/></svg>
+<small>个人邀请 · MUSE</small>
+<h1>一起试试 Muse</h1>
+<p>成功兑换后，你和我各得<br><strong>10 亿个 Muse 词元</strong>。</p>
+</header>
+<section>
+<p>邀请码</p>
+<div class="row"><button id="code" aria-label="复制 JHOCIN 并前往 Muse 注册">JHOCIN</button><button id="copy">仅复制</button></div>
+<a id="go" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">复制邀请码并前往注册 ↗</a>
+<p id="status" role="status">注册后还需在 Muse 内手动兑换。</p>
+<h2>如何兑换？</h2>
+<ol><li>选择 iOS、Android 或网页版完成注册。</li><li>加入后 <b>48 小时内</b>，打开 Muse「设置」。</li><li>找到邀请码兑换入口，粘贴 <b>JHOCIN</b> 并确认。</li></ol>
+<footer>个人分享，非 Muse 官方页面。活动资格及奖励以 Muse 实际显示为准。</footer>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+async function copyCode(){
+ const value=el('code').textContent;
+ try{
+  await navigator.clipboard.writeText(value);
+  el('status').textContent='已复制 '+value+'，请在 Muse「设置」中兑换。';
+  return true;
+ }catch{
+  window.prompt('请手动复制邀请码，再前往 Muse 注册',value);
+  el('status').textContent='请确认已复制，再点击注册链接。';
+  el('go').textContent='已复制？前往 Muse 注册 ↗';
+  el('go').onclick=null;
+
+  el('go').before(el('status'));
+  return false;
+ }
+}
+el('copy').onclick=copyCode;
+el('code').onclick=()=>el('go').click();
+el('go').onclick=async event=>{
+ event.preventDefault();
+ if(await copyCode()) location.assign(el('go').href);
+};
+</script>
+</html>
